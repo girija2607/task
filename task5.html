@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Task-5</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      padding: 30px;
+      text-align: center;
+    }
+    h2 { color: #333; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    li {
+      background: white;
+      padding: 14px 18px;
+      margin: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+    li span {
+      font-size: 16px;
+      font-weight: 500;
+      color: #444;
+    }
+    button {
+      border: none;
+      background: #ef4444;
+      color: white;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #b91c1c; }
+
+    .fade-out {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+
+    #emptyMsg {
+      margin-top: 20px;
+      font-style: italic;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h2>Remove Elements</h2>
+
+  <ul id="myList">
+    <li><span>Learn JavaScript</span> <button onclick="removeItem(this)">Cancel</button></li>
+    <li><span> DOM</span> <button onclick="removeItem(this)">Cancel</button></li>
+    <li><span>Done many projects</span> <button onclick="removeItem(this)">Cancel</button></li>
+  </ul>
+
+  <p id="emptyMsg" style="display:none;"> No One is there</p>
+
+  <script>
+    function removeItem(button) {
+      const li = button.parentElement;
+      li.classList.add("fade-out");
+      setTimeout(() => {
+        li.remove();
+        checkEmpty();
+      }, 400);
+    }
+
+    function checkEmpty() {
+      const list = document.getElementById("myList");
+      const msg = document.getElementById("emptyMsg");
+      if (list.children.length === 0) {
+        msg.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

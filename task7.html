@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Task-7</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f87171, #60a5fa);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 400px;
+      height: 150px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      resize: none;
+      font-size: 16px;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .limit-reached {
+      color: #f87171; 
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1> Character Counter</h1>
+  <textarea id="myTextarea" placeholder="Type Anything..."></textarea>
+  <div class="counter" id="counter"></div>
+
+  <script>
+    const textarea = document.getElementById("myTextarea");
+    const counter = document.getElementById("counter");
+    const maxChars = 100; 
+
+    counter.textContent = `0 / ${maxChars} characters`;
+
+    textarea.addEventListener("input", () => {
+      const currentLength = textarea.value.length;
+      counter.textContent = `${currentLength} / ${maxChars} characters`;
+
+      if (currentLength > maxChars) {
+        counter.classList.add("limit-reached");
+      } else {
+        counter.classList.remove("limit-reached");
+      }
+    });
+  </script>
+</body>
+</html>
